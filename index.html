@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahnoor ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       RESET & ROOT VARIABLES
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --white:      #FFFCFE;
+      --blush:      #F9D8E0;
+      --blush-mid:  #F0AABE;
+      --blush-deep: #E07A99;
+      --lavender:   #EDE3F5;
+      --lav-mid:    #C8AEDF;
+      --lav-deep:   #9E7DC0;
+      --glass-bg:   rgba(255, 252, 254, 0.60);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --text-dark:  #3a2640;
+      --text-mid:   #7a5c7a;
+      --text-soft:  #b08ab0;
+      --shadow:     0 24px 80px rgba(180, 120, 160, 0.22);
+      --radius:     28px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #fce8ef 0%, #f0e4f8 45%, #e8eeff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text-dark);
+    }
+
+    /* =============================================
+       LOADING SCREEN
+    ============================================= */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #fce8ef 0%, #f0e4f8 60%, #e8eeff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-heart {
+      font-size: 3.5rem;
+      animation: loaderPulse 0.9s ease-in-out infinite alternate;
+    }
+    .loader-text {
+      margin-top: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      letter-spacing: 0.12em;
+      opacity: 0;
+      animation: fadeInUp 0.7s 0.4s forwards;
+    }
+    @keyframes loaderPulse {
+      from { transform: scale(0.85); filter: drop-shadow(0 0 6px #f9b4ca); }
+      to   { transform: scale(1.1);  filter: drop-shadow(0 0 20px #f9b4ca); }
+    }
+
+    /* =============================================
+       BACKGROUND CANVAS & PARTICLES
+    ============================================= */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =============================================
+       MUSIC TOGGLE
+    ============================================= */
+    #music-btn {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 500;
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 50px;
+      padding: 9px 18px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(180,120,160,0.15);
+    }
+    #music-btn:hover {
+      background: rgba(255,255,255,0.85);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(180,120,160,0.22);
+    }
+    #music-btn .note-icon { font-size: 1rem; }
+
+    /* =============================================
+       MAIN LAYOUT
+    ============================================= */
+    main {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 16px 40px;
+    }
+
+    /* =============================================
+       GLASS CARD
+    ============================================= */
+    .card {
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 56px 52px 48px;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      animation: cardReveal 1.1s 0.3s both;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      border-radius: calc(var(--radius) + 2px);
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(240,210,230,0.3), rgba(200,174,223,0.2));
+      z-index: -1;
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(36px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+
+    /* =============================================
+       TYPOGRAPHY
+    ============================================= */
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 9vw, 5.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      animation: fadeInDown 0.9s 0.8s both;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, var(--blush-deep) 0%, var(--lav-deep) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--blush-mid), transparent);
+      margin: 18px auto 28px;
+      animation: fadeIn 0.8s 1.1s both;
+    }
+
+    /* typewriter area */
+    .typewriter-wrap {
+      min-height: 220px;
+      margin-bottom: 32px;
+      animation: fadeIn 0.6s 1.3s both;
+    }
+    #typewriter-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.88rem, 2.4vw, 1rem);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text-mid);
+      text-align: left;
+      white-space: pre-wrap;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--blush-deep);
+      vertical-align: text-bottom;
+      animation: blink 0.75s steps(1) infinite;
+      margin-left: 2px;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* main question */
+    #question-block {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #question-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .question-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-soft);
+      margin-bottom: 40px;
+      letter-spacing: 0.04em;
+    }
+
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .btn-yes, .btn-no {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 40px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      letter-spacing: 0.04em;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-yes::before, .btn-no::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #f0aabe 0%, #c87cb0 100%);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(224, 122, 153, 0.35);
+    }
+    .btn-yes:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 40px rgba(224, 122, 153, 0.48);
+    }
+    .btn-yes:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: rgba(255,255,255,0.65);
+      border: 1.5px solid rgba(200,174,223,0.55);
+      color: var(--text-mid);
+      box-shadow: 0 4px 18px rgba(180,120,160,0.12);
+    }
+    .btn-no:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(180,120,160,0.20);
+    }
+
+    /* floating "no" messages */
+    .floating-msg {
+      position: fixed;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      background: rgba(255,252,254,0.85);
+      border: 1px solid rgba(200,174,223,0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 7px 16px;
+      pointer-events: none;
+      animation: floatMsg 2.4s ease forwards;
+      z-index: 600;
+      white-space: nowrap;
+    }
+    @keyframes floatMsg {
+      0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+      15%  { opacity: 1; transform: translateY(-10px) scale(1); }
+      75%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-50px) scale(0.9); }
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.05em;
+      animation: fadeIn 1s 2s both;
+    }
+
+    /* =============================================
+       SUCCESS MODAL
+    ============================================= */
+    #yes-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 800;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    #yes-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    #yes-modal .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(60, 20, 50, 0.35);
+      backdrop-filter: blur(6px);
+    }
+    #yes-modal .modal-card {
+      position: relative;
+      background: rgba(255, 250, 254, 0.92);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      border-radius: var(--radius);
+      box-shadow: 0 30px 80px rgba(180,80,140,0.30);
+      padding: 52px 44px 44px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      transform: scale(0.85) translateY(30px);
+      transition: transform 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    #yes-modal.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+    .modal-emoji { font-size: 3.5rem; animation: popIn 0.6s 0.3s both; }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-dark);
+      margin: 16px 0 12px;
+    }
+    .modal-body {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .modal-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-style: italic;
+      color: var(--blush-deep);
+      margin-top: 20px;
+      animation: subtlePulse 2s ease-in-out infinite;
+    }
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.04); }
+    }
+    @keyframes popIn {
+      from { transform: scale(0) rotate(-20deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+    }
+
+    /* =============================================
+       HEART RAIN (shown after yes)
+    ============================================= */
+    #heart-rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 750;
+      overflow: hidden;
+    }
+    .rain-heart {
+      position: absolute;
+      top: -60px;
+      font-size: 1.4rem;
+      animation: rainFall linear forwards;
+      opacity: 0.7;
+    }
+    @keyframes rainFall {
+      from { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      to   { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* =============================================
+       CONFETTI
+    ============================================= */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 780;
+    }
+
+    /* =============================================
+       SHARED KEYFRAMES
+    ============================================= */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 600px) {
+      .card { padding: 40px 24px 36px; }
+      .btn-group { flex-direction: column; align-items: center; }
+      .btn-yes, .btn-no { width: 220px; }
+      #yes-modal .modal-card { padding: 40px 24px 36px; }
+    }
+
+    /* =============================================
+       REDUCED MOTION
+    ============================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= LOADING SCREEN ======= -->
+  <div id="loader">
+    <div class="loader-heart">🫀</div>
+    <p class="loader-text">just a moment…</p>
+  </div>
+
+  <!-- ======= BACKGROUND CANVAS ======= -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ======= MUSIC TOGGLE ======= -->
+  <button id="music-btn" aria-label="Toggle background music">
+    <span class="note-icon">🔇</span>
+    <span id="music-label">Music</span>
+  </button>
+
+  <!-- ======= HIDDEN AUDIO ======= -->
+  <audio id="bg-audio" loop preload="none">
+    <!-- Uses a royalty-free tone generated via Web Audio API below -->
+  </audio>
+
+  <!-- ======= CONFETTI CANVAS ======= -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ======= HEART RAIN ======= -->
+  <div id="heart-rain"></div>
+
+  <!-- ======= MAIN ======= -->
+  <main>
+    <div class="card" id="main-card">
+
+      <h1 class="hero-name"><span>Mahnoor</span> ❤️</h1>
+      <div class="divider"></div>
+
+      <!-- Typewriter section -->
+      <div class="typewriter-wrap">
+        <p id="typewriter-text"></p>
+        <span class="cursor" id="cursor"></span>
+      </div>
+
+      <!-- Question + signature + buttons -->
+      <div id="question-block">
+        <p class="question-text">
+          Mahnoor, would you give me a chance<br>to be more than just a friend? 💖
+        </p>
+        <p class="signature">— Absar ❤️</p>
+
+        <div class="btn-group" id="btn-group">
+          <button class="btn-yes" id="btn-yes" onclick="handleYes()">Yes 💖</button>
+          <button class="btn-no"  id="btn-no"  onclick="handleNo(event)">No 😅</button>
+        </div>
+      </div>
+
+    </div><!-- .card -->
+  </main>
+
+  <footer>Made with ❤️ by Absar for Mahnoor</footer>
+
+  <!-- ======= YES MODAL ======= -->
+  <div id="yes-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-overlay"></div>
+    <div class="modal-card">
+      <div class="modal-emoji">🥹</div>
+      <h2 class="modal-title" id="modal-title-text">Yay! ❤️</h2>
+      <p class="modal-body">
+        You just made Absar the happiest guy alive! 💕<br>
+        He's been smiling at his phone for days just hoping for this moment.
+      </p>
+      <p class="modal-subtitle">Our story starts here 💖</p>
+    </div>
+  </div>
+
+  <!-- ======= SCRIPTS ======= -->
+  <script>
+  /* =====================================================
+     1. LOADING SCREEN
+  ===================================================== */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hide');
+      startBgParticles();
+      startTypewriter();
+    }, 1600);
+  });
+
+  /* =====================================================
+     2. BACKGROUND CANVAS — floating hearts + particles
+  ===================================================== */
+  function startBgParticles() {
+    const canvas = document.getElementById('bg-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, particles;
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(init = false) {
+        this.x    = Math.random() * W;
+        this.y    = init ? Math.random() * H : H + 30;
+        this.size = Math.random() * 16 + 8;
+        this.speed= Math.random() * 0.5 + 0.2;
+        this.drift= (Math.random() - 0.5) * 0.4;
+        this.alpha= Math.random() * 0.25 + 0.06;
+        this.char = Math.random() > 0.4 ? '♥' : '✦';
+        this.hue  = Math.random() > 0.5
+          ? `hsl(340,${60+Math.random()*20}%,${70+Math.random()*15}%)`
+          : `hsl(280,${40+Math.random()*20}%,${72+Math.random()*12}%)`;
+      }
+      update() {
+        this.y    -= this.speed;
+        this.x    += this.drift;
+        this.alpha = Math.min(this.alpha + 0.001, 0.3);
+        if (this.y < -30) this.reset();
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle   = this.hue;
+        ctx.font        = `${this.size}px serif`;
+        ctx.fillText(this.char, this.x, this.y);
+        ctx.restore();
+      }
+    }
+
+    particles = Array.from({length: 38}, () => new Particle());
+
+    (function loop() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* =====================================================
+     3. TYPEWRITER
+  ===================================================== */
+  const typeMsg =
+    "Okay so... I've been wanting to tell you something for a while.\n\n" +
+    "You have a way of making ordinary days feel special. Your smile, your personality, and the happiness you bring whenever we talk have made me admire you more than I can explain.\n\n" +
+    "Every time I see a message from you, my day instantly gets better.\n\n" +
+    "So today I just want to ask one simple question...";
+
+  function startTypewriter() {
+    const el     = document.getElementById('typewriter-text');
+    const cursor = document.getElementById('cursor');
+    let i = 0;
+
+    function type() {
+      if (i <= typeMsg.length) {
+        el.textContent = typeMsg.slice(0, i);
+        i++;
+        const delay = typeMsg[i-1] === '\n' ? 180 : (Math.random() * 32 + 22);
+        setTimeout(type, delay);
+      } else {
+        // Done — reveal question
+        cursor.style.display = 'none';
+        setTimeout(() => {
+          document.getElementById('question-block').classList.add('visible');
+        }, 500);
+      }
+    }
+    type();
+  }
+
+  /* =====================================================
+     4. NO BUTTON — runaway logic
+  ===================================================== */
+  const noBtn  = document.getElementById('btn-no');
+  const card   = document.getElementById('main-card');
+  const noMsgs = [
+    "Are you sure? 🥺",
+    "Think again 😭",
+    "The Yes button looks nice 👀",
+    "Nice try 😂",
+    "Give Absar a chance 💖",
+    "Don't do this to him 🥹",
+    "One click won't hurt 😅"
+  ];
+  let noCount = 0;
+
+  function runNoBtn() {
+    noCount++;
+    const rect  = card.getBoundingClientRect();
+    const btnW  = noBtn.offsetWidth;
+    const btnH  = noBtn.offsetHeight;
+    const group = document.getElementById('btn-group');
+    const gRect = group.getBoundingClientRect();
+
+    // Convert to card-relative coords for absolute positioning inside card
+    // Keep within card bounds with padding
+    const pad = 20;
+    const maxX = card.offsetWidth  - btnW  - pad;
+    const maxY = card.offsetHeight - btnH  - pad;
+    const newX = Math.random() * (maxX - pad) + pad;
+    const newY = Math.random() * (maxY - pad) + pad;
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left     = newX + 'px';
+    noBtn.style.top      = newY + 'px';
+    noBtn.style.margin   = '0';
+    card.style.position  = 'relative'; // ensure relative parent
+
+    // Show floating message
+    showFloatingMsg();
+
+    // Make the Yes button wobble with delight
+    const yesBtn = document.getElementById('btn-yes');
+    yesBtn.style.animation = 'none';
+    requestAnimationFrame(() => {
+      yesBtn.style.animation = 'wobble 0.5s ease';
+    });
+  }
+
+  function showFloatingMsg() {
+    const msg  = noMsgs[noCount % noMsgs.length];
+    const el   = document.createElement('div');
+    el.className = 'floating-msg';
+    el.textContent = msg;
+
+    // Position near the no button
+    const r = noBtn.getBoundingClientRect();
+    el.style.left = (r.left + r.width / 2 - 80) + 'px';
+    el.style.top  = (r.top - 44) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  // Desktop: proximity check
+  let proximityInterval = null;
+  function initProximity() {
+    const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+    if (!isTouch) {
+      document.addEventListener('mousemove', e => {
+        const r    = noBtn.getBoundingClientRect();
+        const cx   = r.left + r.width  / 2;
+        const cy   = r.top  + r.height / 2;
+        const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+        if (dist < 70) runNoBtn();
+      });
+    }
+    // Touch / click fallback (also covers desktop click)
+    noBtn.addEventListener('click',      runNoBtn);
+    noBtn.addEventListener('touchstart', e => { e.preventDefault(); runNoBtn(); }, {passive: false});
+  }
+  // Init after DOM ready
+  document.addEventListener('DOMContentLoaded', initProximity);
+
+  // Yes button wobble keyframe injection
+  const styleWobble = document.createElement('style');
+  styleWobble.textContent = `
+    @keyframes wobble {
+      0%  { transform: translateY(-3px) rotate(-2deg) scale(1.05); }
+      25% { transform: translateY(-3px) rotate(2deg)  scale(1.07); }
+      50% { transform: translateY(-4px) rotate(-1deg) scale(1.06); }
+      75% { transform: translateY(-3px) rotate(1deg)  scale(1.05); }
+      100%{ transform: translateY(-3px) rotate(0deg)  scale(1.04); }
+    }
+  `;
+  document.head.appendChild(styleWobble);
+
+  /* =====================================================
+     5. YES HANDLER
+  ===================================================== */
+  function handleYes() {
+    launchHeartExplosion();
+    launchConfetti();
+    showModal();
+    startHeartRain();
+    changeBodyBg();
+  }
+
+  function changeBodyBg() {
+    document.body.style.transition = 'background 2s ease';
+    document.body.style.background =
+      'linear-gradient(135deg, #ffd6e7 0%, #ffb3cc 35%, #e8c1f5 70%, #c9b8ff 100%)';
+  }
+
+  function showModal() {
+    const modal = document.getElementById('yes-modal');
+    modal.classList.add('active');
+    modal.querySelector('.modal-overlay').addEventListener('click', () => {
+      // don't close — keep the joy!
+    });
+  }
+
+  /* =====================================================
+     6. HEART EXPLOSION (burst from center)
+  ===================================================== */
+  function launchHeartExplosion() {
+    const yesBtn = document.getElementById('btn-yes');
+    const r      = yesBtn.getBoundingClientRect();
+    const cx     = r.left + r.width  / 2;
+    const cy     = r.top  + r.height / 2;
+    const emojis = ['❤️','💖','💕','💗','💓','✨','🌸'];
+
+    for (let i = 0; i < 28; i++) {
+      const el  = document.createElement('div');
+      const em  = emojis[Math.floor(Math.random() * emojis.length)];
+      const ang = (360 / 28) * i + Math.random() * 10;
+      const dist= 80 + Math.random() * 160;
+      const dx  = Math.cos(ang * Math.PI / 180) * dist;
+      const dy  = Math.sin(ang * Math.PI / 180) * dist;
+      const sz  = 1 + Math.random() * 1.2;
+
+      el.textContent = em;
+      el.style.cssText = `
+        position: fixed;
+        left: ${cx}px;
+        top:  ${cy}px;
+        font-size: ${sz}rem;
+        pointer-events: none;
+        z-index: 900;
+        transform: translate(-50%, -50%);
+        transition: transform ${0.6 + Math.random() * 0.5}s cubic-bezier(0.2,0.8,0.4,1),
+                    opacity   ${0.6 + Math.random() * 0.5}s ease;
+      `;
+      document.body.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.transform   = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.5)`;
+        el.style.opacity     = '0';
+      });
+      setTimeout(() => el.remove(), 1400);
+    }
+  }
+
+  /* =====================================================
+     7. CONFETTI
+  ===================================================== */
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx    = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors  = ['#f9a8c9','#d4a8f9','#a8d4f9','#f9d4a8','#a8f9c1','#f9f9a8','#f0aabe'];
+    const pieces  = [];
+
+    for (let i = 0; i < 140; i++) {
+      pieces.push({
+        x:  Math.random() * canvas.width,
+        y:  -10 - Math.random() * canvas.height * 0.5,
+        w:  6 + Math.random() * 8,
+        h:  3 + Math.random() * 5,
+        r:  Math.random() * 2 * Math.PI,
+        vy: 2 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 2,
+        vr: (Math.random() - 0.5) * 0.12,
+        c:  colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    let frame;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = false;
+      pieces.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.r += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+        if (p.y < canvas.height) active = true;
+      });
+      if (active) frame = requestAnimationFrame(draw);
+      else        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+    setTimeout(() => { cancelAnimationFrame(frame); ctx.clearRect(0,0,canvas.width,canvas.height); }, 5000);
+  }
+
+  /* =====================================================
+     8. HEART RAIN
+  ===================================================== */
+  function startHeartRain() {
+    const container = document.getElementById('heart-rain');
+    const hearts    = ['❤️','💕','💗','💖','🌸','✨'];
+    let count = 0;
+
+    const interval = setInterval(() => {
+      if (count >= 60) { clearInterval(interval); return; }
+      const h   = document.createElement('div');
+      h.className   = 'rain-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left  = Math.random() * 98 + 'vw';
+      h.style.fontSize = (1.1 + Math.random() * 1.4) + 'rem';
+      const dur     = 3.5 + Math.random() * 2.5;
+      h.style.animationDuration  = dur + 's';
+      h.style.animationDelay     = Math.random() * 0.6 + 's';
+      container.appendChild(h);
+      setTimeout(() => h.remove(), (dur + 0.8) * 1000);
+      count++;
+    }, 120);
+  }
+
+  /* =====================================================
+     9. MUSIC — Web Audio API ambient tone (gentle)
+  ===================================================== */
+  let audioCtx, musicNodes = [], musicPlaying = false;
+
+  function buildAmbientMusic() {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    const master = audioCtx.createGain();
+    master.gain.value = 0.045;
+    master.connect(audioCtx.destination);
+
+    // Soft pad — layered sine oscillators
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25]; // C major chord
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const g   = audioCtx.createGain();
+      osc.type      = 'sine';
+      osc.frequency.value = freq;
+      g.gain.value  = 0.18 + (i === 0 ? 0.06 : 0);
+      osc.connect(g);
+      g.connect(master);
+      osc.start();
+      musicNodes.push(osc, g);
+    });
+
+    // Add gentle LFO tremolo
+    const lfo  = audioCtx.createOscillator();
+    const lfoG = audioCtx.createGain();
+    lfo.type         = 'sine';
+    lfo.frequency.value = 0.25;
+    lfoG.gain.value  = 0.008;
+    lfo.connect(lfoG);
+    lfoG.connect(master.gain);
+    lfo.start();
+    musicNodes.push(lfo, lfoG);
+  }
+
+  document.getElementById('music-btn').addEventListener('click', () => {
+    if (!musicPlaying) {
+      buildAmbientMusic();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      musicPlaying = true;
+      document.querySelector('#music-btn .note-icon').textContent = '🎵';
+      document.getElementById('music-label').textContent = 'Music On';
+    } else {
+      if (audioCtx) audioCtx.suspend();
+      musicPlaying = false;
+      document.querySelector('#music-btn .note-icon').textContent = '🔇';
+      document.getElementById('music-label').textContent = 'Music';
+    }
+  });
+
+  /* =====================================================
+     10. HANDLE NO (mobile tap via onclick attr)
+  ===================================================== */
+  function handleNo(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    runNoBtn();
+  }
+  </script>
+</body>
+</html>
